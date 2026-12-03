@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareerTrack | Application Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">C</span><span>CareerTrack</span></div>
+      <p class="side-label">WORKSPACE</p>
+      <div class="nav-item active"><span>▦</span> Overview</div>
+      <div class="side-note">
+        <div class="note-icon">✦</div>
+        <strong>Small steps count.</strong>
+        <p>Keep track of every opportunity. Your next one could be the one.</p>
+      </div>
+      <div class="sidebar-bottom">YOUR CAREER, ORGANIZED.</div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><p class="eyebrow">YOUR JOB SEARCH</p><h1>Application overview</h1></div>
+        <div class="today" id="today"></div>
+      </header>
+
+      <section class="welcome">
+        <div><p class="eyebrow light">STAY ON TOP OF YOUR SEARCH</p><h2>Make your next move count.</h2><p>One place for every application, update, and opportunity.</p></div>
+        <div class="welcome-symbol">↗</div>
+      </section>
+
+      <section class="stats">
+        <article class="stat-card"><div class="stat-top"><span>Total applications</span><span class="stat-icon">▤</span></div><strong id="totalCount">0</strong><small>Opportunities tracked</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Interviews</span><span class="stat-icon purple">◎</span></div><strong id="interviewCount">0</strong><small>Doors opening</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Offers</span><span class="stat-icon green">✧</span></div><strong id="offerCount">0</strong><small>Wins to celebrate</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Rejected</span><span class="stat-icon orange">↘</span></div><strong id="rejectedCount">0</strong><small>Keep moving forward</small></article>
+      </section>
+
+      <section class="content-grid">
+        <div class="panel applications-panel">
+          <div class="panel-heading"><div><p class="eyebrow">PIPELINE</p><h3>Your applications</h3></div><button class="primary-btn" id="addBtn">＋ Add application</button></div>
+          <div class="toolbar">
+            <input id="searchInput" type="search" placeholder="Search company or role..." />
+            <select id="statusFilter"><option>All</option><option>Applied</option><option>Interview</option><option>Offer</option><option>Rejected</option></select>
+          </div>
+          <div class="table-wrap">
+            <table><thead><tr><th>COMPANY / ROLE</th><th>DATE</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody id="applicationList"></tbody></table>
+            <div class="empty" id="emptyState"><div>▤</div><strong>No applications yet</strong><p>Add your first application to start building your pipeline.</p><button class="primary-btn" id="emptyAddBtn">＋ Add application</button></div>
+          </div>
+        </div>
+
+        <aside class="panel tips-panel">
+          <p class="eyebrow">A BETTER ROUTINE</p><h3>Keep the momentum</h3>
+          <div class="tip"><span>01</span><div><strong>Follow up</strong><p>Send a polite follow-up about a week after applying.</p></div></div>
+          <div class="tip"><span>02</span><div><strong>Prepare early</strong><p>Research the company before an interview invite arrives.</p></div></div>
+          <div class="tip"><span>03</span><div><strong>Track the details</strong><p>Save job links and notes while they're still fresh.</p></div></div>
+          <div class="quote">“Success is the sum of small efforts, repeated day in and day out.”</div>
+        </aside>
+      </section>
+      <footer>CAREERTRACK <span>·</span> BUILT TO KEEP YOU MOVING</footer>
+    </main>
+  </div>
+
+  <dialog id="applicationDialog">
+    <form id="applicationForm" method="dialog">
+      <div class="modal-heading"><div><p class="eyebrow">YOUR PIPELINE</p><h3 id="dialogTitle">Add application</h3></div><button type="button" class="close-btn" id="closeBtn">×</button></div>
+      <input type="hidden" id="applicationId" />
+      <label>Company name<input id="company" required maxlength="80" placeholder="e.g. Google" /></label>
+      <label>Role / position<input id="role" required maxlength="100" placeholder="e.g. Software Engineering Intern" /></label>
+      <div class="form-row">
+        <label>Status<select id="status"><option>Applied</option><option>Interview</option><option>Offer</option><option>Rejected</option></select></label>
+        <label>Applied date<input id="appliedDate" type="date" required /></label>
+      </div>
+      <label>Job link <span class="optional">(optional)</span><input id="link" type="url" placeholder="https://..." /></label>
+      <label>Notes <span class="optional">(optional)</span><textarea id="notes" rows="3" placeholder="Recruiter name, follow-up date, interview notes..."></textarea></label>
+      <p class="form-error" id="formError"></p>
+      <div class="modal-actions"><button type="button" class="secondary-btn" id="cancelBtn">Cancel</button><button type="submit" class="primary-btn">Save application</button></div>
+    </form>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
